@@ -1,0 +1,36 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+    }
+    plugins {
+        id "com.android.library" version "8.13.2"
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url "https://developer.huawei.com/repo/" }
+        maven { url "https://developer.hihonor.com/repo" }
+    }
+}
+
+rootProject.name = "Lib-InAppPurchase-Providers"
+
+def spiDirProp = providers.gradleProperty("huxeruiInAppPurchaseAndroidDir").orNull
+def spiDir = spiDirProp != null
+        ? file(spiDirProp)
+        : file("../Lib-InAppPurchase/platform/android")
+if (spiDir.isDirectory()) {
+    include(":inapppurchase-spi")
+    project(":inapppurchase-spi").projectDir = spiDir
+}
+
+include(":provider-huawei-hms")
+include(":provider-honor-iap")
+include(":samsung-iap-stub")
+include(":provider-samsung-iap")

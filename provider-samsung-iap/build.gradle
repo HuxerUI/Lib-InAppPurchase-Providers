@@ -1,0 +1,37 @@
+plugins {
+    id "com.android.library"
+}
+
+dependencies {
+    if (rootProject.findProject(":inapppurchase-spi") != null) {
+        compileOnly project(":inapppurchase-spi")
+        testImplementation project(":inapppurchase-spi")
+    } else if (rootProject.findProject(":huxeruiInAppPurchase") != null) {
+        compileOnly project(":huxeruiInAppPurchase")
+        testImplementation project(":huxeruiInAppPurchase")
+    }
+    // Compile against the official Samsung Galaxy Store IAP v6 API surface without redistributing closed-source AARs.
+    // Host applications include the official Samsung IAP v6 AAR or :IAP6Helper module in their samsung flavor.
+    compileOnly project(":samsung-iap-stub")
+    testImplementation project(":samsung-iap-stub")
+    testImplementation "junit:junit:4.13.2"
+}
+
+android {
+    namespace = "org.huxerui.lib.inapppurchase.samsung"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 23
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
